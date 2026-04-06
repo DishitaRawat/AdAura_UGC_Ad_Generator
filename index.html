@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdAura Studio</title>
+    <meta name="description" content="AI-powered UGC ad generator for small businesses" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .starfield {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        pointer-events: none;
+        z-index: -1;
+        background-image: radial-gradient(circle at 20% 20%, rgba(0,240,255,0.55) 0px, transparent 35%),
+          radial-gradient(circle at 80% 30%, rgba(255,87,87,0.45) 0px, transparent 30%),
+          radial-gradient(circle at 50% 70%, rgba(255,225,86,0.33) 0px, transparent 25%);
+        background-repeat: no-repeat;
+        animation: starPulse 8s ease-in-out infinite;
+      }
+
+      @keyframes starPulse {
+        0%, 100% { opacity: 0.8; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.02); }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="starfield"></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,184 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #111;
+    --color-surface: #1a1a1a;
+    --color-coral: #ff5757;
+    --color-teal: #00f0ff;
+    --color-lemon: #ffe156;
+    --color-text-main: #ffffff;
+    --color-text-sub: #9fa0b8;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-text-main);
+    font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(124, 58, 237, 0.4);
+    border-radius: 3px;
+  }
+}
+
+@layer components {
+  /* Glass card — the primary card style used everywhere */
+  .glass-card {
+    background: rgba(23, 20, 45, 0.65); /* #17142d semi-transparent */
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(14px);
+    border-radius: 1rem;
+  }
+
+  .btn-primary {
+    background-image: linear-gradient(90deg, var(--color-teal), var(--color-coral));
+    color: #09090a;
+    font-weight: 700;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 4px rgba(0, 240, 255, 0.25);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(159, 160, 184, 0.35);
+    color: var(--color-text-main);
+  }
+
+  .text-subtle {
+    color: var(--color-text-sub);
+  }
+
+  /* Gradient text — purple → blue */
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  /* Shimmer skeleton loader */
+  .shimmer-bg {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 25%,
+      rgba(255, 255, 255, 0.09) 50%,
+      rgba(255, 255, 255, 0.04) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+  }
+
+  @keyframes glowOverlay {
+    0%, 100% { opacity: 0.25; transform: translateY(0) scale(1); }
+    50% { opacity: 0.45; transform: translateY(-10px) scale(1.02); }
+  }
+
+  .glassy-bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.5), rgba(20,20,20,0.3), rgba(0,0,0,0.4));
+    pointer-events: none;
+    mix-blend-mode: normal;
+    filter: blur(2px);
+    animation: glowOverlay 6s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  .glass-surface {
+    background: rgba(23, 20, 45, 0.56);
+    border: 1px solid rgba(255,255,255,0.12);
+    backdrop-filter: blur(14px);
+    border-radius: 1rem;
+  }
+
+  /* Force navbar transparency and remove any visual block that hides steppers */
+  nav,
+  .nav,
+  .navbar,
+  .topbar,
+  .header,
+  .container,
+  .top-nav,
+  .app-navbar {
+    background-color: transparent !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: auto !important;
+  }
+
+  nav > div {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .progress-stepper {
+    z-index: 30 !important;
+    position: relative !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  nav::before,
+  nav::after,
+  .navbar::before,
+  .navbar::after,
+  .topbar::before,
+  .topbar::after,
+  .header::before,
+  .header::after,
+  .container::before,
+  .container::after {
+    content: none !important;
+  }
+
+  .navbar-strip,
+  .topbar-strip,
+  .header-strip,
+  .nav-overlay,
+  .nav-block,
+  .nav-backdrop {
+    display: none !important;
+  }
+
+  /* Ensure content starts from the top */
+  main {
+    padding-top: 0 !important;
+  }
+
+  /* Primary gradient button */
+  .btn-primary {
+    @apply bg-gradient-to-r from-purple-600 to-blue-500 text-white font-semibold
+           rounded-xl px-6 py-3 transition-all duration-200
+           hover:from-purple-500 hover:to-blue-400 active:scale-95
+           shadow-[0_0_20px_rgba(124,58,237,0.3)]
+           hover:shadow-[0_0_30px_rgba(124,58,237,0.5)]
+           disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+  }
+}

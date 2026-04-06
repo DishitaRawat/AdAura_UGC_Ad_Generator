@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment variables — never commit real .env files
+.env
+.env.local
+.env.*.local
+Backend/.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+
+# Media (binary assets — use public/ folder instead)
+*.png
+*.jpg
+*.jpeg
+*.svg
+*.gif
+*.bmp
+*.ico
+*.mp4
+*.webm
